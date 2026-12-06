@@ -192,6 +192,10 @@ div:has(> input) input,
 .place-contents a:hover { background:#2783c5; color:#fff; }
 .movie-facts { display:flex; flex-wrap:wrap; gap:7px; margin:-4px 0 12px; font:13px Arial,sans-serif; }
 .movie-facts span { padding:4px 8px; border-radius:5px; background:#eee; color:#555; }
+.genre-chip { padding:4px 9px; border:1px solid #d7e5ef; border-radius:999px; background:#eaf4fb; color:#17699f; font:600 13px Arial,sans-serif; cursor:pointer; }
+.genre-chip:hover,.genre-chip:focus-visible { background:#2783c5; border-color:#2783c5; color:#fff; }
+.dark-theme .genre-chip { background:#253b4b; border-color:#37556a; color:#b8e0fa; }
+.dark-theme .genre-chip:hover,.dark-theme .genre-chip:focus-visible { background:#2783c5; color:#fff; }
 body.dark-theme { background:#17191d; color:#e8e8e8; }
 .dark-theme header,.dark-theme .nav-bar,.dark-theme .movie-tools select,.dark-theme .movie-tools button,.dark-theme .contents,.dark-theme .ratings-badge span { background:#22262c; color:#e8e8e8; border-color:#3b414a; }
 .dark-theme .movie-tools select,.dark-theme .movie-tools button { color:#e8e8e8; }
@@ -774,7 +778,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const year = yearByTitle[title] || "";
     const facts = document.createElement("div");
     facts.className = "movie-facts";
-    facts.innerHTML = `<span>${year ? (year.includes("–") ? `Франшиза: ${year}` : `Год: ${year}`) : "Год не указан"}</span>` + tags.map(tag => `<span>${tag}</span>`).join("");
+    facts.innerHTML = `<span>${year ? (year.includes("–") ? `Франшиза: ${year}` : `Год: ${year}`) : "Год не указан"}</span>` + tags.map(tag => `<button type="button" class="genre-chip" data-genre="${tag}" aria-label="Показать все фильмы жанра ${tag}">${tag}</button>`).join("");
     entry.querySelector("h2")?.after(facts);
     entry.dataset.genres = tags.join("|");
     entry.dataset.year = year;
@@ -794,6 +798,16 @@ document.addEventListener("DOMContentLoaded", () => {
       entry.hidden = !match;
     });
   }
+  document.querySelectorAll(".genre-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      search.value = "";
+      decadeSelect.value = "";
+      genreSelect.value = chip.dataset.genre;
+      applyFilters();
+      const firstMatch = entries.find(entry => !entry.hidden);
+      if (firstMatch) firstMatch.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
   search.addEventListener("input", applyFilters);
   genreSelect.addEventListener("change", applyFilters);
   decadeSelect.addEventListener("change", applyFilters);
