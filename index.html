@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мой топ фильмов — от 64-го до 1-го места</title>
+<title>Мой топ фильмов — от 66-го до 1-го места</title>
 <style>
 /* Панель навигации */
 .nav-bar {
@@ -158,20 +158,95 @@ div:has(> input) input,
 }
 
 
+/* Рейтинги Кинопоиска и IMDb под названием фильма */
+.ratings-badge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font: 600 13px/1.4 Arial, sans-serif;
+}
+.ratings-badge span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  background: #fff;
+}
+.rating-kp { color: #e66a00; }
+.rating-imdb { color: #8a6d00; }
+.rating-value { color: #333; }
+
+/* Панель управления списком */
+.movie-tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:20px 0; font:14px Arial,sans-serif; }
+.movie-tools label { display:flex; align-items:center; gap:6px; }
+.movie-tools select,.movie-tools button { min-height:40px; padding:8px 11px; border:1px solid #d8d8d8; border-radius:7px; background:#fff; color:#222; font:inherit; }
+.movie-tools button { cursor:pointer; }
+.movie-tools button:hover,.movie-tools select:focus { border-color:#2783c5; }
+.contents { margin:18px 0 30px; padding:14px; border:1px solid #e5e5e5; border-radius:10px; background:#fff; font:14px Arial,sans-serif; }
+.contents summary { cursor:pointer; font-weight:700; }
+.place-contents { display:grid; grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); gap:6px; margin-top:12px; }
+.place-contents a { padding:6px 4px; border-radius:6px; background:#f0f0f0; color:#333; text-align:center; text-decoration:none; }
+.place-contents a:hover { background:#2783c5; color:#fff; }
+.movie-facts { display:flex; flex-wrap:wrap; gap:7px; margin:-4px 0 12px; font:13px Arial,sans-serif; }
+.movie-facts span { padding:4px 8px; border-radius:5px; background:#eee; color:#555; }
+body.dark-theme { background:#17191d; color:#e8e8e8; }
+.dark-theme header,.dark-theme .nav-bar,.dark-theme .movie-tools select,.dark-theme .movie-tools button,.dark-theme .contents,.dark-theme .ratings-badge span { background:#22262c; color:#e8e8e8; border-color:#3b414a; }
+.dark-theme .movie-tools select,.dark-theme .movie-tools button { color:#e8e8e8; }
+.dark-theme .place-contents a,.dark-theme .movie-facts span { background:#30353d; color:#e8e8e8; }
+.dark-theme .meta,.dark-theme footer { color:#aaa; }
+.dark-theme .rating-value { color:#eee; }
+.entry { scroll-margin-top:100px; }
+@media(max-width:600px){.movie-tools{align-items:stretch}.movie-tools label,.movie-tools select,.movie-tools button{width:100%}.place-contents{grid-template-columns:repeat(6,1fr)}}
+/* Кнопка возврата к началу страницы */
+.back-to-top { position:fixed; right:20px; bottom:20px; z-index:200; display:none; padding:11px 16px; border:0; border-radius:999px; background:#2783c5; color:#fff; font:700 14px Arial,sans-serif; box-shadow:0 3px 12px rgba(0,0,0,.2); cursor:pointer; }
+.back-to-top.is-visible { display:block; }
+.back-to-top:hover { background:#17699f; }
+@media(max-width:600px){.back-to-top{right:14px;bottom:14px;padding:12px 15px}}
+
+/* Удобная раскладка навигации для телефонов */
+@media (max-width: 600px) {
+  .nav-bar { padding: 8px 12px; }
+  .nav-inner { width: 100%; gap: 0; }
+  #movie-search { width: 100%; min-height: 46px; margin: 0; padding: 10px 13px; font-size: 16px; }
+  .movie-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 18px 0; }
+  .movie-tools label { display: flex; flex-direction: column; align-items: stretch; gap: 4px; font-size: 13px; }
+  .movie-tools select, .movie-tools button { width: 100%; min-width: 0; min-height: 48px; padding: 10px 9px; font-size: 14px; }
+  .movie-tools button { line-height: 1.2; }
+  .contents { padding: 13px; }
+  .contents summary { min-height: 30px; display: flex; align-items: center; }
+  .place-contents { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+  .place-contents a { min-height: 42px; display: grid; place-items: center; }
+  .entry, [id^="place-"] { scroll-margin-top: 82px; }
+  .back-to-top { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 46px; }
+}
+@media (max-width: 360px) {
+  .movie-tools { grid-template-columns: 1fr; }
+  .place-contents { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
 <header><div class="brand">Личный архив публикаций</div></header>
 <nav class="nav-bar">
     <div class="nav-inner">
-        <input type="text" id="movie-search" placeholder="Найти фильм..." oninput="filterMovies()">
+        <input type="text" id="movie-search" placeholder="Найти фильм..." >
     </div>
 </nav>
 
 <main>
 <h1>Мой топ фильмов</h1>
-<div class="meta">Общий рейтинг · от 64-го места к 1-му</div>
+<div class="meta">Общий рейтинг · от последнего места к 1-му</div>
 <p class="lead">Рейтинг начинается с последнего места. Первое место находится в самом конце страницы — прокручивай вниз, чтобы постепенно открыть весь топ.</p>
+<div class="movie-tools" aria-label="Инструменты списка">
+  <label>Жанр <select id="genre-filter"><option value="">Все жанры</option></select></label>
+  <label>Десятилетие <select id="decade-filter"><option value="">Любой год</option></select></label>
+  <button type="button" id="random-movie">🎲 Случайный фильм</button>
+  <button type="button" id="theme-toggle" aria-pressed="false">🌙 Тёмная тема</button>
+</div>
+<details class="contents"><summary>Оглавление по местам</summary><div id="place-contents" class="place-contents"></div></details>
 
     <article class="entry" id="place-64">
       <div class="rank">МЕСТО</div>
@@ -399,6 +474,13 @@ div:has(> input) input,
       <p>Пафос, сеттинг, сюжет — вот что делает фильм особенным. Кэмерон сделал дилогию на все времена (есть другие части, но мы их пропустим). И ,кстати, "I'll be back"</p>
     </article>
 
+    <article class="entry" id="place-34">
+      <div class="rank">МЕСТО</div>
+      <h2>Терминал</h2>
+      <img class="poster" src="images/terminal.jpg" alt="Постер фильма на 34-м месте" loading="lazy">
+      <p>Мне всегда было интересно что будет если застрять в аэропорту, и фильм показывает это. Одновременно трогательный и смешкой фильм про человека который долгое время жил в аэропорту, и он постепено пытается приобщится к этому и наладить отношения со всеми. </p>
+    </article>
+
     <article class="entry" id="place-32">
       <div class="rank">МЕСТО</div>
       <h2>Тёмный рыцарь — трилогия Кристофера Нолана</h2>
@@ -509,6 +591,13 @@ div:has(> input) input,
       <h2>Изгой</h2>
       <img class="poster" src="images/17.jpg" alt="Постер фильма на 17-м месте" loading="lazy">
       <p>Одинокий Том Хэнкс в красивейшем фильме со смыслом и душой. Эта картина держит тебя в напряжении до самого конца.</p>
+    </article>
+
+    <article class="entry" id="place-16">
+      <div class="rank">МЕСТО</div>
+      <h2>Драйв</h2>
+      <img class="poster" src="images/drive.jpg" alt="Постер фильма на 16-м месте" loading="lazy">
+      <p>Мелонхоличный фильм о молчаливом каскадёре, который не так прост. Стильный неонуарный визуал, изумительный сайндтрек и харизматичный Райан Гослинг.</p>
     </article>
 
     <article class="entry" id="place-16">
@@ -628,6 +717,7 @@ div:has(> input) input,
 </div>
 </main>
 <footer>Мой топ фильмов · локальный HTML-архив</footer>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="Вернуться в начало страницы">↑ Наверх</button>
 
 <script id="auto-ranking">
 /*
@@ -647,23 +737,102 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    // Находим ваше уже существующее поле поиска наверху страницы
-    const input = document.querySelector("input");
-    const entries = [...document.querySelectorAll("article.entry")];
-
-    if (!input) return;
-
-    input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      entries.forEach((entry) => {
-        const text = entry.textContent.toLowerCase();
-        entry.style.display = !q || text.includes(q) ? "" : "none";
-      });
-    });
+<script id="movie-features">
+document.addEventListener("DOMContentLoaded", () => {
+  const entries = [...document.querySelectorAll("article.entry")];
+  const yearByTitle = {
+    "Человек с бульвара Капуцинов":"1987", "Граф Монте-Кристо":"2024", "Миссия невыполнима":"1996", "Чарли и шоколадная фабрика":"2005", "Полицейская история":"1985", "Кто подставил кролика Роджера?":"1988", "Маска":"1994", "Иван Васильевич меняет профессию":"1973", "Один дома":"1990", "Майор Гром: Чумной доктор":"2021", "Майнкрафт в кино":"2025", "Трасса 60":"2002", "Остров":"2005", "Джентльмены удачи":"1971", "Кто я?":"1998", "Индиана Джонс: В поисках утраченного ковчега":"1981", "Бриллиантовая рука":"1969", "Пираты Карибского моря: Проклятие Чёрной жемчужины":"2003", "Брестская крепость":"2010", "Час пик":"1998", "Агенты А.Н.К.Л.":"2015", "Призраки в Венеции":"2023", "Берегись автомобиля":"1966", "Отель «Гранд Будапешт»":"2014", "Хатико: Самый верный друг":"2009", "Крупная рыба":"2003", "Тринадцатый этаж":"1999", "Исходный код":"2011", "Матрица":"1999", "Терминал":"2004", "Невероятная жизнь Уолтера Митти":"2013", "День сурка":"1993", "Ф1":"2025", "Поймай меня, если сможешь":"2002", "Артур, ты король!":"2024", "Звёздные войны. Эпизод IV: Новая надежда":"1977", "Мой пёс Руни":"2023", "11 друзей Оушена":"2001", "Гладиатор":"2000", "Изгой":"2000", "Драйв":"2011", "Кристофер Робин":"2018", "Кавказская пленница, или Новые приключения Шурика":"1967", "Интерстеллар":"2014", "Привидение":"1990", "Крепкий орешек":"1988", "Пробуждение":"1990", "Шоу Трумана":"1998", "Операция «Ы» и другие приключения Шурика":"1965", "Начало":"2010", "Собачья жизнь":"2017", "Иллюзия обмана — трилогия":"2013–2025", "Терминатор — дилогия":"1984–1991", "Тёмный рыцарь — трилогия Кристофера Нолана":"2005–2012", "Человек-паук — трилогия Сэма Рэйми":"2002–2007", "Приключения Петрова и Васечкина / Каникулы Петрова и Васечкина":"1983–1984", "Фильмы о Джеймсе Бонде (2006–2021)":"2006–2021", "Достать ножи — трилогия":"2019–2025", "Шерлок Холмс — дилогия":"2009–2011", "Крёстный отец — трилогия":"1972–1990", "Гарри Поттер":"2001–2011", "Властелин колец — трилогия":"2001–2003", "Хоббит — трилогия":"2012–2014", "Назад в будущее — трилогия":"1985–1990", "Приключения Паддингтона — трилогия":"2014–2024"
+  };
+  function genresFor(title, text) {
+    const s = (title + " " + text).toLowerCase();
+    const tags = [];
+    const add = (name, re) => { if (re.test(s)) tags.push(name); };
+    add("Комедия", /комед|юмор|смеш|шутк|гайдай|чарли|маска|джентльмены удачи|один дома|час пик|берегись автомобиля/);
+    add("Приключения", /приключ|пираты|индиана|хоббит|властелин колец|паддингтон|артур|ковчег|джонс/);
+    add("Фантастика", /фантаст|научно-фантаст|матриц|терминатор|звёздные войны|интерстеллар|исходный код|виртуальн|майнкрафт|начало|назад в будущее|тринадцатый этаж/);
+    add("Боевик", /боевик|экшен|драк|перестрел|погон|миссия невыполнима|терминатор|гладиатор|крепкий орешек|майор гром|час пик|драйв/);
+    add("Детектив", /детектив|сыщик|шерлок|достать ножи|иллюзия обмана|пуаро|кто я\?|нуар|мошенник/);
+    add("Драма", /драм|трогатель|доблест|мести|страдани|одинок|войн|брестская|изгой|хатико|пробуждение|крёстный отец/);
+    add("Фэнтези", /фэнтези|фэнтезийн|сказоч|волшеб|маг|паддингтон|гарри поттер|властелин колец|хоббит|крупная рыба/);
+    add("Семейный", /собак|пёс|паддингтон|гарри поттер|майнкрафт|чарли и шоколадная|один дома|кристофер робин/);
+    add("Документальный", /документальн|снежного барса/);
+    add("Военный", /военн|брестская крепость/);
+    add("Криминал", /ограб|афера|преступ|крёстный отец|11 друзей|достать ножи|иллюзия обмана/);
+    add("Романтика", /привидение|отношени|любов/);
+    add("Мюзикл", /мюзикл|песн|музыкальн/);
+    return tags.length ? [...new Set(tags)] : ["Другое"];
+  }
+  const genreSelect = document.getElementById("genre-filter");
+  const decadeSelect = document.getElementById("decade-filter");
+  const search = document.getElementById("movie-search");
+  const genres = new Set();
+  const decades = new Set();
+  entries.forEach(entry => {
+    const title = entry.querySelector("h2")?.textContent.trim() || "";
+    const description = entry.querySelector("p")?.textContent || "";
+    const tags = genresFor(title, description);
+    const year = yearByTitle[title] || "";
+    const facts = document.createElement("div");
+    facts.className = "movie-facts";
+    facts.innerHTML = `<span>${year ? (year.includes("–") ? `Франшиза: ${year}` : `Год: ${year}`) : "Год не указан"}</span>` + tags.map(tag => `<span>${tag}</span>`).join("");
+    entry.querySelector("h2")?.after(facts);
+    entry.dataset.genres = tags.join("|");
+    entry.dataset.year = year;
+    tags.forEach(tag => genres.add(tag));
+    if (year) decades.add(`${Math.floor(parseInt(year, 10) / 10) * 10}-е`);
   });
+  [...genres].sort((a,b)=>a.localeCompare(b,"ru")).forEach(g => genreSelect.add(new Option(g,g)));
+  [...decades].sort().forEach(d => decadeSelect.add(new Option(d,d)));
+  function applyFilters() {
+    const q = search.value.trim().toLocaleLowerCase("ru");
+    const genre = genreSelect.value;
+    const decade = decadeSelect.value;
+    entries.forEach(entry => {
+      const year = entry.dataset.year;
+      const decadeMatch = !decade || (year && `${Math.floor(parseInt(year,10)/10)*10}-е` === decade);
+      const match = (!q || entry.textContent.toLocaleLowerCase("ru").includes(q)) && (!genre || entry.dataset.genres.split("|").includes(genre)) && decadeMatch;
+      entry.hidden = !match;
+    });
+  }
+  search.addEventListener("input", applyFilters);
+  genreSelect.addEventListener("change", applyFilters);
+  decadeSelect.addEventListener("change", applyFilters);
+  const contents = document.getElementById("place-contents");
+  entries.forEach(entry => {
+    const link = document.createElement("a");
+    link.href = `#${entry.id}`;
+    link.textContent = entry.querySelector(".rank")?.textContent.replace(" МЕСТО", "") || "";
+    link.setAttribute("aria-label", `Перейти к месту ${link.textContent}`);
+    contents.append(link);
+  });
+  document.getElementById("random-movie").addEventListener("click", () => {
+    const visible = entries.filter(entry => !entry.hidden);
+    if (!visible.length) return;
+    const chosen = visible[Math.floor(Math.random() * visible.length)];
+    chosen.scrollIntoView({behavior:"smooth", block:"start"});
+    chosen.animate([{backgroundColor:"#dff1ff"},{backgroundColor:"transparent"}],{duration:1400});
+  });
+  const backToTop = document.getElementById("back-to-top");
+  function updateBackToTop() {
+    backToTop.classList.toggle("is-visible", window.scrollY > 500);
+  }
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  updateBackToTop();
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));  const themeButton = document.getElementById("theme-toggle");
+  const savedTheme = localStorage.getItem("movie-archive-theme");
+  if (savedTheme === "dark") document.body.classList.add("dark-theme");
+  function updateThemeButton() {
+    const dark = document.body.classList.contains("dark-theme");
+    themeButton.textContent = dark ? "☀️ Светлая тема" : "🌙 Тёмная тема";
+    themeButton.setAttribute("aria-pressed", String(dark));
+  }
+  updateThemeButton();
+  themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("dark-theme");
+    localStorage.setItem("movie-archive-theme", document.body.classList.contains("dark-theme") ? "dark" : "light");
+    updateThemeButton();
+  });
+});
 </script>
-
 </body>
 </html>
