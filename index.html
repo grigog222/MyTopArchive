@@ -203,6 +203,25 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
 .dark-theme .meta,.dark-theme footer { color:#aaa; }
 .dark-theme .rating-value { color:#eee; }
 .entry { scroll-margin-top:100px; }
+.movie-stats { margin:18px 0 30px; padding:16px; border:1px solid #e5e5e5; border-radius:10px; background:#fff; font:14px Arial,sans-serif; }
+.movie-stats[hidden] { display:none; }
+.stats-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.stat-card { padding:12px; border-radius:8px; background:#f5f7f9; }
+.stat-card strong { display:block; margin-bottom:5px; font-size:18px; }
+.stats-genres { display:grid; gap:8px; margin-top:8px; }
+.stats-genre { display:grid; grid-template-columns:minmax(95px,1fr) 2fr auto; align-items:center; gap:8px; }
+.stats-bar { height:8px; overflow:hidden; border-radius:99px; background:#e5e8eb; }
+.stats-bar i { display:block; height:100%; border-radius:inherit; background:#2783c5; }
+.movie-quote { margin:16px 0 12px; padding:12px 16px; border-left:4px solid #2783c5; border-radius:0 8px 8px 0; background:#eef6fc; color:#31566f; font-style:italic; }
+.movie-quote::before { content:'“'; margin-right:6px; color:#2783c5; font:bold 25px Georgia,serif; vertical-align:-4px; }
+.ost-link { display:inline-flex; align-items:center; min-height:40px; margin-top:8px; padding:8px 12px; border:1px solid #d7e5ef; border-radius:7px; background:#f3f9fd; color:#17699f; font:600 14px Arial,sans-serif; text-decoration:none; }
+.ost-link:hover { background:#e4f2fc; }
+.dark-theme .movie-stats { background:#22262c; border-color:#3b414a; }
+.dark-theme .stat-card { background:#30353d; }
+.dark-theme .stats-bar { background:#444b55; }
+.dark-theme .movie-quote { background:#253b4b; color:#d2e8f7; }
+.dark-theme .ost-link { background:#253b4b; border-color:#37556a; color:#b8e0fa; }
+@media(max-width:600px){.stats-grid{grid-template-columns:1fr}.stats-genre{grid-template-columns:minmax(85px,1fr) 1.3fr auto}}
 @media(max-width:600px){.movie-tools{align-items:stretch}.movie-tools label,.movie-tools select,.movie-tools button{width:100%}.place-contents{grid-template-columns:repeat(6,1fr)}}
 /* Кнопка возврата к началу страницы */
 .back-to-top { position:fixed; right:20px; bottom:20px; z-index:200; display:none; padding:11px 16px; border:0; border-radius:999px; background:#2783c5; color:#fff; font:700 14px Arial,sans-serif; box-shadow:0 3px 12px rgba(0,0,0,.2); cursor:pointer; }
@@ -248,8 +267,10 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
   <label>Жанр <select id="genre-filter"><option value="">Все жанры</option></select></label>
   <label>Десятилетие <select id="decade-filter"><option value="">Любой год</option></select></label>
   <button type="button" id="random-movie">🎲 Случайный фильм</button>
+  <button type="button" id="stats-toggle" aria-expanded="false" aria-controls="movie-stats">📊 Статистика</button>
   <button type="button" id="theme-toggle" aria-pressed="false">🌙 Тёмная тема</button>
 </div>
+<section id="movie-stats" class="movie-stats" aria-label="Статистика топа" hidden></section>
 <details class="contents"><summary>Оглавление по местам</summary><div id="place-contents" class="place-contents"></div></details>
 
     <article class="entry" id="place-64">
@@ -266,7 +287,7 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
       <p>Пафосная экранизация романа Дюмы с крутыми декорациями и превосходной операторской работой. Фильм, несмотря на свою продолжительность, не кажется затянутым благодаря экшн-сценам и динамичному развитию сюжета. </p>
     </article>
 
-    <article class="entry" id="place-62">
+    <article class="entry" id="place-62" data-ost-url="https://vk.com/audio?q=Mission%20Impossible%20Main%20Theme" data-ost-title="Главная тема — Mission: Impossible">
       <div class="rank">МЕСТО</div>
       <h2>Миссия невыполнима</h2>
       <img class="poster" src="images/62.jpg" alt="Постер фильма на 62-м месте" loading="lazy">
@@ -344,7 +365,7 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
       <p>Динамичный фильм Майкла Бэя о предательстве и правде. Юэн Макгрегор и Скарлетт Йоханссон прекрасно отыграли свои роли, а количество сцен экшена в фильме зашкаливает.</p>
     </article>
 
-    <article class="entry" id="place-51">
+    <article class="entry" id="place-51" data-quote="Кушать подано, садитесь жрать, пожалуйста">
       <div class="rank">МЕСТО</div>
       <h2>Джентльмены удачи</h2>
       <img class="poster" src="images/51.jpg" alt="Постер фильма на 51-м месте" loading="lazy">
@@ -471,7 +492,7 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
 </p>
     </article>
 
-    <article class="entry" id="place-33">
+    <article class="entry" id="place-33" data-quote="I'll be back">
       <div class="rank">МЕСТО</div>
       <h2>Терминатор — дилогия</h2>
       <img class="poster" src="images/33.jpg" alt="Постер фильма на 33-м месте" loading="lazy">
@@ -513,7 +534,7 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
       <p>Фильм, который изменил концепцию времени. Он разлетелся на цитаты, и день сурка начали повторять абсолютно все. Билл Мюррей очень правдоподобно сыграл человека, который уже совсем обезнадёжился. .</p>
     </article>
 
-    <article class="entry" id="place-28">
+    <article class="entry" id="place-30">
       <div class="rank">МЕСТО</div>
       <h2>Приключения Петрова и Васечкина / Каникулы Петрова и Васечкина</h2>
       <img class="poster" src="images/28.webp" alt="Постер фильма на 28-м месте" loading="lazy">
@@ -527,14 +548,14 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
       <p>Потрясный фильм о Формуле 1 с Бредом Питтом в главной роли. Бомбезные съёмки и шикарная музыка. После этого фильма я влюбился в гонки — весь фильм я был на адреналине.</p>
     </article>
 
-    <article class="entry" id="place-26">
+    <article class="entry" id="place-26" data-ost-url="https://vk.com/audio?q=James%20Bond%202006%202021%20soundtrack" data-ost-title="Саундтреки фильмов о Джеймсе Бонде">
       <div class="rank">МЕСТО</div>
       <h2>Фильмы о Джеймсе Бонде (2006–2021)</h2>
       <img class="poster" src="images/26.jpg" alt="Постер фильма на 26-м месте" loading="lazy">
       <p>Блистательные фильмы с Дэниелом Крэйгом в роли агента 007. В этих фильмах интересный сюжет, юмор и напряженные сцены с высокими ставками, а также шикарный актёрский состав и футуристичные заставки. И также почти каждый фильм имел номинацию и победы "За лучший саундтрек к фильму» на «Оскаре».</p>
     </article>
 
-    <article class="entry" id="place-25">
+    <article class="entry" id="place-26">
       <div class="rank">МЕСТО</div>
       <h2>Достать ножи — трилогия</h2>
       <img class="poster" src="images/25.jpg" alt="Постер фильма на 25-м месте" loading="lazy">
@@ -597,7 +618,7 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
       <p>Одинокий Том Хэнкс в красивейшем фильме со смыслом и душой. Эта картина держит тебя в напряжении до самого конца.</p>
     </article>
 
-    <article class="entry" id="place-16">
+    <article class="entry" id="place-16" data-ost-url="https://vk.com/audio?q=Drive%20Soundtrack" data-ost-title="Саундтрек — Drive">
       <div class="rank">МЕСТО</div>
       <h2>Драйв</h2>
       <img class="poster" src="images/drive.jpg" alt="Постер фильма на 16-м месте" loading="lazy">
@@ -771,6 +792,76 @@ document.addEventListener("DOMContentLoaded", () => {
   const search = document.getElementById("movie-search");
   const genres = new Set();
   const decades = new Set();
+  // Статичный снимок рейтингов: без API, виден каждому посетителю страницы.
+  // Добавляй новые фильмы сюда по названию из h2; оценки и ссылки перепроверь перед публикацией.
+  const ratingsByTitle = {
+    "Человек с бульвара Капуцинов": { kp: "8.2", imdb: "7.6", kpId: "45463", imdbId: "tt0093478" },
+    "Граф Монте-Кристо": { kp: "8.1", imdb: "7.6", kpId: "5452393", imdbId: "tt26446278" },
+    "Чарли и шоколадная фабрика": { kp: "7.7", imdb: "6.7", kpId: "38905", imdbId: "tt0367594" },
+    "Кто подставил кролика Роджера?": { kp: "7.9", imdb: "7.7", kpId: "7108", imdbId: "tt0096438" },
+    "Маска": { kp: "8.0", imdb: "6.9", kpId: "6039", imdbId: "tt0110475" },
+    "Иван Васильевич меняет профессию": { kp: "8.8", imdb: "8.2", kpId: "42664", imdbId: "tt0070233" },
+    "Майор Гром: Чумной доктор": { kp: "7.3", imdb: "6.3", kpId: "1109271", imdbId: "tt7601480" },
+    "Майнкрафт в кино": { kp: "6.0", imdb: "5.5", kpId: "838574", imdbId: "tt3566834" },
+    "Остров": { kp: "7.5", imdb: "6.8", kpId: "81291", imdbId: "tt0399201" },
+    "Джентльмены удачи": { kp: "8.6", imdb: "8.3", kpId: "44386", imdbId: "tt0068519" },
+    "Кто я?": { kp: "7.7", imdb: "6.8", kpId: "24690", imdbId: "tt0120008" },
+    "Иллюзия обмана — трилогия": { kp: "7.8 / 6.9 / 7.1", imdb: "7.2 / 6.4 / 6.3", kpId: "522892", imdbId: "tt1670345" },
+    "Индиана Джонс: В поисках утраченного ковчега": { kp: "8.0", imdb: "8.4", kpId: "339", imdbId: "tt0082971" },
+    "Пираты Карибского моря: Проклятие Чёрной жемчужины": { kp: "8.4", imdb: "8.1", kpId: "4374", imdbId: "tt0325980" },
+    "Трасса 60": { kp: "8.1", imdb: "7.5", kpId: "3563", imdbId: "tt0165832" },
+    "Берегись автомобиля": { kp: "8.2", imdb: "8.0", kpId: "46089", imdbId: "tt0060161" },
+    "Отель «Гранд Будапешт»": { kp: "8.0", imdb: "8.1", kpId: "683999", imdbId: "tt2278388" },
+    "Хатико: Самый верный друг": { kp: "8.4", imdb: "8.1", kpId: "387556", imdbId: "tt1028532" },
+    "Тринадцатый этаж": { kp: "7.6", imdb: "7.0", kpId: "5227", imdbId: "tt0133097" },
+    "Матрица": { kp: "8.5", imdb: "8.7", kpId: "301", imdbId: "tt0133093" },
+    "Терминатор — дилогия": { kp: "8.0 / 8.4", imdb: "8.1 / 8.6", kpId: "507", imdbId: "tt0088247" },
+    "Терминал": { kp: "8.1", imdb: "7.4", kpId: "6877", imdbId: "tt0362227" },
+    "Тёмный рыцарь — трилогия Кристофера Нолана": { kp: "7.8 / 8.5 / 7.8", imdb: "8.2 / 9.1 / 8.4", kpId: "111543", imdbId: "tt0468569" },
+    "Миссия невыполнима": { kp: "7.5", imdb: "7.2" },
+    "Полицейская история": { kp: "7.9", imdb: "7.5" },
+    "Один дома": { kp: "8.3", imdb: "7.8" },
+    "Бриллиантовая рука": { kp: "8.6", imdb: "8.2" },
+    "Брестская крепость": { kp: "8.1", imdb: "7.5" },
+    "Час пик": { kp: "7.8", imdb: "7.1" },
+    "Агенты А.Н.К.Л.": { kp: "7.6", imdb: "7.2" },
+    "Призраки в Венеции": { kp: "6.6", imdb: "6.5" },
+    "В поисках снежного барса": { kp: "8.5", imdb: "7.8" },
+    "Крупная рыба": { kp: "8.0", imdb: "7.9" },
+    "Исходный код": { kp: "7.8", imdb: "7.5" },
+    "Человек-паук — трилогия Сэма Рэйми": { kp: "7.8 / 7.7 / 7.6", imdb: "7.4 / 7.5 / 6.3" },
+    "Невероятная жизнь Уолтера Митти": { kp: "7.7", imdb: "7.3" },
+    "День сурка": { kp: "8.1", imdb: "8.0" },
+    "Приключения Петрова и Васечкина / Каникулы Петрова и Васечкина": { kp: "7.9 / 7.9", imdb: "7.5 / 7.5" },
+    "Ф1": { kp: "8.1", imdb: "7.7" },
+    "Фильмы о Джеймсе Бонде (2006–2021)": { kp: "7.8 / 6.7 / 7.2 / 6.7 / 7.1", imdb: "8.0 / 6.6 / 7.8 / 6.8 / 7.3" },
+    "Достать ножи — трилогия": { kp: "8.2 / 6.8 / 7.2", imdb: "7.9 / 7.1 / 7.3" },
+    "Поймай меня, если сможешь": { kp: "8.5", imdb: "8.1" },
+    "Артур, ты король!": { kp: "8.0", imdb: "7.0" },
+    "Звёздные войны. Эпизод IV: Новая надежда": { kp: "8.1", imdb: "8.6" },
+    "Шерлок Холмс — дилогия": { kp: "8.1 / 7.8", imdb: "7.5 / 7.4" },
+    "Мой пёс Руни": { kp: "7.9", imdb: "6.7" },
+    "11 друзей Оушена": { kp: "8.1", imdb: "7.7" },
+    "Гладиатор": { kp: "8.6", imdb: "8.5" },
+    "Изгой": { kp: "8.3", imdb: "7.8" },
+    "Драйв": { kp: "7.2", imdb: "7.8" },
+    "Кристофер Робин": { kp: "7.4", imdb: "7.2" },
+    "Кавказская пленница, или Новые приключения Шурика": { kp: "8.5", imdb: "8.4" },
+    "Интерстеллар": { kp: "8.6", imdb: "8.7" },
+    "Крёстный отец — трилогия": { kp: "8.5 / 8.2 / 7.7", imdb: "9.2 / 9.0 / 7.6" },
+    "Привидение": { kp: "8.2", imdb: "7.1" },
+    "Крепкий орешек": { kp: "8.0", imdb: "8.2" },
+    "Пробуждение": { kp: "8.0", imdb: "7.8" },
+    "Гарри Поттер": { kp: "7.8 / 8.1 / 8.0 / 7.9 / 7.8 / 8.0 / 7.9 / 8.1", imdb: "7.7 / 7.5 / 7.9 / 7.7 / 7.7 / 7.6 / 7.7 / 8.1" },
+    "Шоу Трумана": { kp: "8.2", imdb: "8.2" },
+    "Властелин колец — трилогия": { kp: "8.6 / 8.6 / 8.6", imdb: "8.9 / 8.7 / 9.0" },
+    "Операция «Ы» и другие приключения Шурика": { kp: "8.7", imdb: "8.5" },
+    "Начало": { kp: "8.7", imdb: "8.8" },
+    "Собачья жизнь": { kp: "7.9", imdb: "7.2" },
+    "Хоббит — трилогия": { kp: "8.1 / 8.0 / 7.8", imdb: "7.8 / 7.8 / 7.4" },
+    "Назад в будущее — трилогия": { kp: "8.6 / 8.3 / 8.2", imdb: "8.5 / 7.8 / 7.4" },
+    "Приключения Паддингтона — трилогия": { kp: "7.9 / 8.0 / 8.0", imdb: "7.3 / 7.8 / 7.3" }
+  };
   entries.forEach(entry => {
     const title = entry.querySelector("h2")?.textContent.trim() || "";
     const description = entry.querySelector("p")?.textContent || "";
@@ -780,10 +871,79 @@ document.addEventListener("DOMContentLoaded", () => {
     facts.className = "movie-facts";
     facts.innerHTML = `<span>${year ? (year.includes("–") ? `Франшиза: ${year}` : `Год: ${year}`) : "Год не указан"}</span>` + tags.map(tag => `<button type="button" class="genre-chip" data-genre="${tag}" aria-label="Показать все фильмы жанра ${tag}">${tag}</button>`).join("");
     entry.querySelector("h2")?.after(facts);
+    const rating = ratingsByTitle[title];
+    if (rating) {
+      const badge = document.createElement("div");
+      badge.className = "ratings-badge";
+      badge.setAttribute("aria-label", "Рейтинги фильма");
+      const kp = document.createElement("a");
+      kp.href = `https://www.kinopoisk.ru/index.php?kp_query=${encodeURIComponent(title)}`;
+      kp.target = "_blank"; kp.rel = "noopener noreferrer";
+      kp.className = "rating-kp";
+      kp.innerHTML = `<span>КП <b class="rating-value">${rating.kp}</b></span>`;
+      const imdb = document.createElement("a");
+      imdb.href = `https://www.imdb.com/find/?q=${encodeURIComponent(title)}&s=tt`;
+      imdb.target = "_blank"; imdb.rel = "noopener noreferrer";
+      imdb.className = "rating-imdb";
+      imdb.innerHTML = `<span>IMDb <b class="rating-value">${rating.imdb}</b></span>`;
+      badge.append(kp, imdb);
+      facts.after(badge);
+    }
     entry.dataset.genres = tags.join("|");
     entry.dataset.year = year;
     tags.forEach(tag => genres.add(tag));
     if (year) decades.add(`${Math.floor(parseInt(year, 10) / 10) * 10}-е`);
+  });
+  // Новые цитаты задавайте атрибутом data-quote, саундтреки — data-ost-url и необязательным data-ost-title на article.entry.
+  entries.forEach(entry => {
+    const quote = entry.dataset.quote;
+    if (quote) {
+      const block = document.createElement("blockquote");
+      block.className = "movie-quote";
+      block.textContent = quote;
+      (entry.querySelector(".movie-facts") || entry.querySelector("h2"))?.after(block);
+    }
+    if (entry.dataset.ostUrl) {
+      const link = document.createElement("a");
+      link.className = "ost-link";
+      link.href = entry.dataset.ostUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = `🎵 ${entry.dataset.ostTitle || "Главная тема / Саундтрек"}`;
+      entry.append(link);
+    }
+  });
+  const statsPanel = document.getElementById("movie-stats");
+  const statsToggle = document.getElementById("stats-toggle");
+  function renderStats() {
+    const decadeCounts = new Map();
+    const genreCounts = new Map();
+    let franchises = 0;
+    let domestic = 0;
+    entries.forEach(entry => {
+      const title = entry.querySelector("h2")?.textContent || "";
+      const desc = entry.querySelector("p")?.textContent || "";
+      const year = entry.dataset.year || "";
+      const firstYear = parseInt(year, 10);
+      if (Number.isFinite(firstYear)) {
+        const decade = `${Math.floor(firstYear / 10) * 10}-е`;
+        decadeCounts.set(decade, (decadeCounts.get(decade) || 0) + 1);
+      }
+      (entry.dataset.genres || "Другое").split("|").forEach(genre => genreCounts.set(genre, (genreCounts.get(genre) || 0) + 1));
+      if (/трилог|дилог|франшиз|серия фильмов/i.test(title)) franchises++;
+      if (/советск|российск|россия|ссср/i.test(`${title} ${desc}`)) domestic++;
+    });
+    const topDecade = [...decadeCounts].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], "ru"))[0];
+    const topGenres = [...genreCounts].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], "ru")).slice(0,3);
+    const maxGenre = topGenres[0]?.[1] || 1;
+    statsPanel.innerHTML = `<div class="stats-grid"><div class="stat-card"><strong>${entries.length}</strong>Позиций в топе</div><div class="stat-card"><strong>${topDecade ? `${topDecade[0]} · ${topDecade[1]}` : "Нет данных"}</strong>Самое популярное десятилетие</div><div class="stat-card"><strong>${franchises}</strong>Трилогий и франшиз</div><div class="stat-card"><strong>${domestic}</strong>Отечественных фильмов по упоминанию в карточках</div></div><div class="stat-card" style="margin-top:12px"><strong>Топ-3 жанра</strong><div class="stats-genres">${topGenres.map(([name,count]) => `<div class="stats-genre"><span>${name}</span><span class="stats-bar"><i style="width:${Math.round(count/maxGenre*100)}%"></i></span><b>${count}</b></div>`).join("")}</div></div>`;
+  }
+  renderStats();
+  statsToggle.addEventListener("click", () => {
+    const opening = statsPanel.hidden;
+    statsPanel.hidden = !opening;
+    statsToggle.setAttribute("aria-expanded", String(opening));
+    if (opening) statsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
   [...genres].sort((a,b)=>a.localeCompare(b,"ru")).forEach(g => genreSelect.add(new Option(g,g)));
   [...decades].sort().forEach(d => decadeSelect.add(new Option(d,d)));
