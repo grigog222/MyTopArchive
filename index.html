@@ -755,6 +755,8 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
  document.addEventListener("DOMContentLoaded", () => {
   const entries = [...document.querySelectorAll("article.entry")];
   entries.forEach((entry, index) => {
+    // Normalize legacy duplicate IDs so every movie keeps a unique, rank-based anchor.
+    entry.id = `place-${entries.length - index}`;
     const rank = entry.querySelector(".rank");
     if (rank) rank.textContent = `${entries.length - index} МЕСТО`;
   });
