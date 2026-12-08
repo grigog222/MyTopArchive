@@ -29,7 +29,7 @@ function render(){
  grid.innerHTML=data.categories.map((cat,i)=>{
   const movie=movies.find(m=>m.title===data.winners[cat.id]);
   const head='<div class="awardhead"><span class="medal">'+(cat.featured?'✦':'♛')+'</span>'+esc(cat.name)+'</div>';
-  const body=movie?'<div class="winner"><a href="index.html#'+esc(movie.anchor)+'" class="movie-link"><img class="poster" src="'+esc(movie.poster)+'" alt="Постер фильма «'+esc(movie.title)+'»"></a><div><a class="movie-link" href="index.html#'+esc(movie.anchor)+'"><h3 class="movie-title">'+esc(movie.title)+'</h3></a>'+(data.details?.[cat.id]?'<div class="movie-credit">'+esc(data.details[cat.id])+'</div>':'')+'<div class="movie-meta">'+esc(movie.year||'Год не указан')+' · '+movie.rank+'-е место рейтинга</div></div></div>':'<div class="empty">Победитель будет объявлен</div>';
+  const body=movie?`<div class="winner"><a href="index.html#${esc(movie.anchor)}" class="movie-link"><img class="poster" src="${esc(movie.poster)}" alt="Постер фильма «${esc(movie.title)}»"></a><div><a class="movie-link" href="index.html#${esc(movie.anchor)}"><h3 class="movie-title">${esc(movie.title)}</h3></a>${data.details?.[cat.id]?`<div class="movie-credit">${esc(data.details[cat.id])}</div>`:''}<div class="movie-meta">${movie.year?esc(movie.year)+' · ':''}${movie.rank}-е место рейтинга</div></div></div>`:'<div class="empty">Победитель будет объявлен</div>';
   return '<article class="award '+(cat.featured?'featured':'')+'" style="--i:'+i+'">'+head+body+'</article>';
  }).join('');
  const grouped=new Map();
