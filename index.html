@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мой топ фильмов — от 66-го до 1-го места</title>
+<title>Мой топ фильмов — от последнего до 1-го места</title>
 <style>
 /* Панель навигации */
 .nav-bar {
@@ -121,42 +121,12 @@ html,body{overflow-x:hidden}
 .links a{display:flex;align-items:center;min-height:44px;min-width:44px;margin-right:0;padding:8px 0}
 footer{font-size:16px;line-height:1.5;padding:30px 18px calc(30px + env(safe-area-inset-bottom))}
 }
-/* Прижимаем поле поиска строго к правому краю */
-div:has(> input),
-.search-box {
-  display: flex;
-  justify-content: flex-end;
-  align-self: flex-end;
-  width: 100%;
-  margin-left: auto;
-  margin-right: 0;
-}
-/* На телефонах (экраны уже 600px) растягиваем поиск аккуратно по ширине */
+.nav-inner { justify-content: flex-end; }
+#movie-search { width: 300px; max-width: 100%; margin-left: auto; margin-right: 40px; }
 @media (max-width: 600px) {
-  div:has(> input),
-  .search-box {
-    justify-content: center;
-    padding: 0 16px;
-    box-sizing: border-box;
-  }
-
-  div:has(> input) input,
-  .search-box input {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-  }
+  .nav-inner { justify-content: center; }
+  #movie-search { width: 100%; max-width: 100%; margin: 0; }
 }
-
-div:has(> input) input,
-.search-box input {
-  width: 300px;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: 40px; /* ← Меняйте это число, чтобы двигать поле левее или правее */
-}
-
 
 /* Рейтинги Кинопоиска и IMDb под названием фильма */
 .ratings-badge {
@@ -273,13 +243,6 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
 <section id="movie-stats" class="movie-stats" aria-label="Статистика топа" hidden></section>
 <details class="contents"><summary>Оглавление по местам</summary><div id="place-contents" class="place-contents"></div></details>
 
-    <article class="entry" id="place-64">
-      <div class="rank">МЕСТО</div>
-      <h2>Человек с бульвара Капуцинов</h2>
-      <img class="poster" src="images/64.jpeg" alt="Постер фильма на 64-м месте" loading="lazy">
-      <p>Это кино меняет людей (в прямом и переносном смысле). Прекрасная игра Андрея Миронова и Михаила Боярского и хорошо отыгранные драки.</p>
-    </article>
-
     <article class="entry" id="place-63">
       <div class="rank">МЕСТО</div>
       <h2>Граф Монте-Кристо</h2>
@@ -390,7 +353,7 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
       <div class="rank">МЕСТО</div>
       <h2>Автостопом по галактике</h2>
       <img class="poster" src="images/The Hitchhiker's Guide to the Galaxy.jpg" alt="Постер фильма на 51-м месте" loading="lazy">
-      <p>Прикольная комедия про обычного парня путешествующий по галактике с одним лишь полотенцем. Это комедия от которой я долго смеялся и хохотал.</p>
+      <p>«Прикольная комедия про обычного парня путешествующий по галактике с одним лишь полотенцем. Это комедия от которой я долго смеялся и хохотал.</p>
     </article>
 
     <article class="entry" id="place-48">
@@ -572,7 +535,7 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
       <div class="rank">МЕСТО</div>
       <h2>Отступники</h2>
       <img class="poster" src="images/departed.webp" alt="Постер фильма на 27-м месте" loading="lazy">
-      <p>Жёсткий фильм о друх крысах. Каждый момент удивляет и шокирует. Фильм держит в диком напряжении до самой последней секунды, не зря он забрал «Оскар» как лучший фильм.</p>
+      <p>Жёсткий фильм о двух крысах. Каждый момент удивляет и шокирует. Фильм держит в диком напряжении до самой последней секунды, не зря он забрал «Оскар» как лучший фильм.</p>
     </article>
 
     <article class="entry" id="place-27">
@@ -785,27 +748,13 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
 <footer>Мой топ фильмов · локальный HTML-архив</footer>
 <button type="button" id="back-to-top" class="back-to-top" aria-label="Вернуться в начало страницы">↑ Наверх</button>
 
-<script id="auto-ranking">
-/*
-  Автонумерация:
-  сколько фильмов находится в списке, столько и будет первое место.
-  Перемещай целые блоки <article class="entry"> — места пересчитаются сами.
-*/
-document.addEventListener("DOMContentLoaded", () => {
+<script id="movie-features">
+ document.addEventListener("DOMContentLoaded", () => {
   const entries = [...document.querySelectorAll("article.entry")];
   entries.forEach((entry, index) => {
-    const place = entries.length - index;
     const rank = entry.querySelector(".rank");
-    if (rank) rank.textContent = `${place} МЕСТО`;
-    entry.id = `place-${place}`;
-    const poster = entry.querySelector("img.poster");
-    if (poster) poster.alt = `Постер фильма на ${place}-м месте`;
+    if (rank) rank.textContent = `${entries.length - index} МЕСТО`;
   });
-});
-</script>
-<script id="movie-features">
-document.addEventListener("DOMContentLoaded", () => {
-  const entries = [...document.querySelectorAll("article.entry")];
   const yearByTitle = {
     "Человек с бульвара Капуцинов":"1987", "Граф Монте-Кристо":"2024", "Миссия невыполнима":"1996", "Чарли и шоколадная фабрика":"2005", "Полицейская история":"1985", "Кто подставил кролика Роджера?":"1988", "Маска":"1994", "Иван Васильевич меняет профессию":"1973", "Один дома":"1990", "Майор Гром: Чумной доктор":"2021", "Майнкрафт в кино":"2025", "Трасса 60":"2002", "Остров":"2005", "Джентльмены удачи":"1971", "Кто я?":"1998", "Индиана Джонс: В поисках утраченного ковчега":"1981", "Бриллиантовая рука":"1969", "Пираты Карибского моря: Проклятие Чёрной жемчужины":"2003", "Брестская крепость":"2010", "Час пик":"1998", "Агенты А.Н.К.Л.":"2015", "Призраки в Венеции":"2023", "Берегись автомобиля":"1966", "Отель «Гранд Будапешт»":"2014", "Хатико: Самый верный друг":"2009", "Крупная рыба":"2003", "Тринадцатый этаж":"1999", "Исходный код":"2011", "Матрица":"1999", "Терминал":"2004", "Невероятная жизнь Уолтера Митти":"2013", "День сурка":"1993", "Ф1":"2025", "Поймай меня, если сможешь":"2002", "Артур, ты король!":"2024", "Звёздные войны. Эпизод IV: Новая надежда":"1977", "Мой пёс Руни":"2023", "11 друзей Оушена":"2001", "Гладиатор":"2000", "Изгой":"2000", "Драйв":"2011", "Кристофер Робин":"2018", "Кавказская пленница, или Новые приключения Шурика":"1967", "Интерстеллар":"2014", "Привидение":"1990", "Крепкий орешек":"1988", "Пробуждение":"1990", "Шоу Трумана":"1998", "Операция «Ы» и другие приключения Шурика":"1965", "Начало":"2010", "Собачья жизнь":"2017", "Иллюзия обмана — трилогия":"2013–2025", "Терминатор — дилогия":"1984–1991", "Тёмный рыцарь — трилогия Кристофера Нолана":"2005–2012", "Человек-паук — трилогия Сэма Рэйми":"2002–2007", "Приключения Петрова и Васечкина / Каникулы Петрова и Васечкина":"1983–1984", "Фильмы о Джеймсе Бонде (2006–2021)":"2006–2021", "Достать ножи — трилогия":"2019–2025", "Шерлок Холмс — дилогия":"2009–2011", "Крёстный отец — трилогия":"1972–1990", "Гарри Поттер":"2001–2011", "Властелин колец — трилогия":"2001–2003", "Хоббит — трилогия":"2012–2014", "Назад в будущее — трилогия":"1985–1990", "Приключения Паддингтона — трилогия":"2014–2024",
     "В поисках снежного барса":"2024", "Автостопом по галактике":"2005", "Престиж":"2006", "Подземелья и драконы честь среди воров":"2023", "Марсианин":"2015", "Отступники":"2006", "Проект \"Конец света\"":"2026"
@@ -822,7 +771,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Статичный снимок рейтингов: без API, виден каждому посетителю страницы.
   // Добавляй новые фильмы сюда по названию из h2; оценки и ссылки перепроверь перед публикацией.
   const ratingsByTitle = {
-    "Человек с бульвара Капуцинов": { kp: "8.2", imdb: "7.6", kpId: "45463", imdbId: "tt0093478" },
+    "Человек с бульвара Капуцинов": { kp: "8.2", imdb: "7.6", kpId: "45463", imdbId: "tt0092745" },
     "Граф Монте-Кристо": { kp: "8.1", imdb: "7.6", kpId: "5452393", imdbId: "tt26446278" },
     "Чарли и шоколадная фабрика": { kp: "7.7", imdb: "6.7", kpId: "38905", imdbId: "tt0367594" },
     "Кто подставил кролика Роджера?": { kp: "7.9", imdb: "7.7", kpId: "7108", imdbId: "tt0096438" },
@@ -840,51 +789,51 @@ document.addEventListener("DOMContentLoaded", () => {
     "Берегись автомобиля": { kp: "8.2", imdb: "8.0", kpId: "46089", imdbId: "tt0060161" },
     "Отель «Гранд Будапешт»": { kp: "8.0", imdb: "8.1", kpId: "683999", imdbId: "tt2278388" },
     "Хатико: Самый верный друг": { kp: "8.4", imdb: "8.1", kpId: "387556", imdbId: "tt1028532" },
-    "Тринадцатый этаж": { kp: "7.6", imdb: "7.0", kpId: "5227", imdbId: "tt0133097" },
+    "Тринадцатый этаж": { kp: "7.6", imdb: "7.0", kpId: "1086", imdbId: "tt0139809" },
     "Матрица": { kp: "8.5", imdb: "8.7", kpId: "301", imdbId: "tt0133093" },
     "Терминатор — дилогия": { kp: "8.0 / 8.4", imdb: "8.1 / 8.6", kpId: "507", imdbId: "tt0088247" },
     "Терминал": { kp: "8.1", imdb: "7.4", kpId: "6877", imdbId: "tt0362227" },
     "Тёмный рыцарь — трилогия Кристофера Нолана": { kp: "7.8 / 8.5 / 7.8", imdb: "8.2 / 9.1 / 8.4", kpId: "111543", imdbId: "tt0468569" },
-    "Миссия невыполнима": { kp: "7.5", imdb: "7.2" },
-    "Полицейская история": { kp: "7.9", imdb: "7.5" },
-    "Один дома": { kp: "8.3", imdb: "7.8" },
-    "Бриллиантовая рука": { kp: "8.6", imdb: "8.2" },
-    "Брестская крепость": { kp: "8.1", imdb: "7.5" },
-    "Час пик": { kp: "7.8", imdb: "7.1" },
-    "Агенты А.Н.К.Л.": { kp: "7.6", imdb: "7.2" },
-    "Призраки в Венеции": { kp: "6.6", imdb: "6.5" },
-    "В поисках снежного барса": { kp: "8.5", imdb: "7.8" },
-    "Крупная рыба": { kp: "8.0", imdb: "7.9" },
-    "Исходный код": { kp: "7.8", imdb: "7.5" },
+    "Миссия невыполнима": { kp: "7.5", imdb: "7.2", kpId: "3961", imdbId: "tt0117060" },
+    "Полицейская история": { kp: "7.9", imdb: "7.5", kpId: "22791", imdbId: "tt0089374" },
+    "Один дома": { kp: "8.3", imdb: "7.8", kpId: "8124", imdbId: "tt0099785" },
+    "Бриллиантовая рука": { kp: "8.6", imdb: "8.2", kpId: "46225", imdbId: "tt0062759" },
+    "Брестская крепость": { kp: "8.1", imdb: "7.5", kpId: "470191", imdbId: "tt1554091" },
+    "Час пик": { kp: "7.8", imdb: "7.1", kpId: "6345", imdbId: "tt0120812" },
+    "Агенты А.Н.К.Л.": { kp: "7.6", imdb: "7.2", kpId: "518042", imdbId: "tt1638355" },
+    "Призраки в Венеции": { kp: "6.6", imdb: "6.5", kpId: "5135249", imdbId: "tt22687790" },
+    "В поисках снежного барса": { kp: "8.5", imdb: "7.8", kpId: "4626579", imdbId: "tt17029202" },
+    "Крупная рыба": { kp: "8.0", imdb: "7.9", kpId: "9617", imdbId: "tt0319061" },
+    "Исходный код": { kp: "7.8", imdb: "7.5", kpId: "409295", imdbId: "tt0945513" },
     "Человек-паук — трилогия Сэма Рэйми": { kp: "7.8 / 7.7 / 7.6", imdb: "7.4 / 7.5 / 6.3" },
-    "Невероятная жизнь Уолтера Митти": { kp: "7.7", imdb: "7.3" },
-    "День сурка": { kp: "8.1", imdb: "8.0" },
+    "Невероятная жизнь Уолтера Митти": { kp: "7.7", imdb: "7.3", kpId: "683", imdbId: "tt0359950" },
+    "День сурка": { kp: "8.1", imdb: "8.0", kpId: "527", imdbId: "tt0107048" },
     "Приключения Петрова и Васечкина / Каникулы Петрова и Васечкина": { kp: "7.9 / 7.9", imdb: "7.5 / 7.5" },
     "Ф1": { kp: "8.1", imdb: "7.7" },
     "Фильмы о Джеймсе Бонде (2006–2021)": { kp: "7.8 / 6.7 / 7.2 / 6.7 / 7.1", imdb: "8.0 / 6.6 / 7.8 / 6.8 / 7.3" },
     "Достать ножи — трилогия": { kp: "8.2 / 6.8 / 7.2", imdb: "7.9 / 7.1 / 7.3" },
-    "Поймай меня, если сможешь": { kp: "8.5", imdb: "8.1" },
-    "Артур, ты король!": { kp: "8.0", imdb: "7.0" },
-    "Звёздные войны. Эпизод IV: Новая надежда": { kp: "8.1", imdb: "8.6" },
+    "Поймай меня, если сможешь": { kp: "8.5", imdb: "8.1", kpId: "324", imdbId: "tt0264464" },
+    "Артур, ты король!": { kp: "8.0", imdb: "7.0", kpId: "5034146", imdbId: "tt10720352" },
+    "Звёздные войны. Эпизод IV: Новая надежда": { kp: "8.1", imdb: "8.6", kpId: "333", imdbId: "tt0076759" },
     "Шерлок Холмс — дилогия": { kp: "8.1 / 7.8", imdb: "7.5 / 7.4" },
     "Мой пёс Руни": { kp: "7.9", imdb: "6.7" },
-    "11 друзей Оушена": { kp: "8.1", imdb: "7.7" },
-    "Гладиатор": { kp: "8.6", imdb: "8.5" },
-    "Изгой": { kp: "8.3", imdb: "7.8" },
-    "Драйв": { kp: "7.2", imdb: "7.8" },
-    "Кристофер Робин": { kp: "7.4", imdb: "7.2" },
-    "Кавказская пленница, или Новые приключения Шурика": { kp: "8.5", imdb: "8.4" },
-    "Интерстеллар": { kp: "8.6", imdb: "8.7" },
+    "11 друзей Оушена": { kp: "8.1", imdb: "7.7", kpId: "770", imdbId: "tt0240772" },
+    "Гладиатор": { kp: "8.6", imdb: "8.5", kpId: "474", imdbId: "tt0172495" },
+    "Изгой": { kp: "8.3", imdb: "7.8", kpId: "627", imdbId: "tt0162222" },
+    "Драйв": { kp: "7.2", imdb: "7.8", kpId: "276598", imdbId: "tt0780504" },
+    "Кристофер Робин": { kp: "7.4", imdb: "7.2", kpId: "1008424", imdbId: "tt4575576" },
+    "Кавказская пленница, или Новые приключения Шурика": { kp: "8.5", imdb: "8.4", kpId: "44745", imdbId: "tt0060584" },
+    "Интерстеллар": { kp: "8.6", imdb: "8.7", kpId: "258687", imdbId: "tt0816692" },
     "Крёстный отец — трилогия": { kp: "8.5 / 8.2 / 7.7", imdb: "9.2 / 9.0 / 7.6" },
-    "Привидение": { kp: "8.2", imdb: "7.1" },
-    "Крепкий орешек": { kp: "8.0", imdb: "8.2" },
-    "Пробуждение": { kp: "8.0", imdb: "7.8" },
+    "Привидение": { kp: "8.2", imdb: "7.1", kpId: "1991", imdbId: "tt0098583" },
+    "Крепкий орешек": { kp: "8.0", imdb: "8.2", kpId: "471", imdbId: "tt0095016" },
+    "Пробуждение": { kp: "8.0", imdb: "7.8", kpId: "2950", imdbId: "tt0099077" },
     "Гарри Поттер": { kp: "7.8 / 8.1 / 8.0 / 7.9 / 7.8 / 8.0 / 7.9 / 8.1", imdb: "7.7 / 7.5 / 7.9 / 7.7 / 7.7 / 7.6 / 7.7 / 8.1" },
-    "Шоу Трумана": { kp: "8.2", imdb: "8.2" },
+    "Шоу Трумана": { kp: "8.2", imdb: "8.2", kpId: "4541", imdbId: "tt0120382" },
     "Властелин колец — трилогия": { kp: "8.6 / 8.6 / 8.6", imdb: "8.9 / 8.7 / 9.0" },
-    "Операция «Ы» и другие приключения Шурика": { kp: "8.7", imdb: "8.5" },
-    "Начало": { kp: "8.7", imdb: "8.8" },
-    "Собачья жизнь": { kp: "7.9", imdb: "7.2" },
+    "Операция «Ы» и другие приключения Шурика": { kp: "8.7", imdb: "8.5", kpId: "42782", imdbId: "tt0059550" },
+    "Начало": { kp: "8.7", imdb: "8.8", kpId: "447301", imdbId: "tt1375666" },
+    "Собачья жизнь": { kp: "7.9", imdb: "7.2", kpId: "571896", imdbId: "tt1753383" },
     "Хоббит — трилогия": { kp: "8.1 / 8.0 / 7.8", imdb: "7.8 / 7.8 / 7.4" },
     "Назад в будущее — трилогия": { kp: "8.6 / 8.3 / 8.2", imdb: "8.5 / 7.8 / 7.4" },
     "Приключения Паддингтона — трилогия": { kp: "7.9 / 8.0 / 8.0", imdb: "7.3 / 7.8 / 7.3" },
@@ -895,8 +844,44 @@ document.addEventListener("DOMContentLoaded", () => {
     "Отступники": { kp: "8.5", imdb: "8.5", kpId: "81314", imdbId: "tt0407887" },
     "Проект \"Конец света\"": { kp: "8.4", imdb: "8.2", kpId: "1382256", imdbId: "tt12042730" }
   };
+  const imdbListsByTitle = {
+    "Иллюзия обмана — трилогия": "https://www.imdb.com/list/ls096777745/",
+    "Терминатор — дилогия": "https://www.imdb.com/list/ls070648763/",
+    "Тёмный рыцарь — трилогия Кристофера Нолана": "https://www.imdb.com/list/ls050498342/",
+    "Человек-паук — трилогия Сэма Рэйми": "https://www.imdb.com/list/ls029081909/",
+    "Фильмы о Джеймсе Бонде (2006–2021)": "https://www.imdb.com/list/ls567592346/",
+    "Достать ножи — трилогия": "https://www.imdb.com/list/ls523017605/",
+    "Шерлок Холмс — дилогия": "https://www.imdb.com/list/ls053557299/",
+    "Крёстный отец — трилогия": "https://www.imdb.com/list/ls068557785/",
+    "Властелин колец — трилогия": "https://www.imdb.com/list/ls072068350/",
+    "Хоббит — трилогия": "https://www.imdb.com/list/ls069544617/",
+    "Назад в будущее — трилогия": "https://www.imdb.com/list/ls089090928/",
+    "Приключения Паддингтона — трилогия": "https://www.imdb.com/list/ls568572171/"
+  };
+  const franchiseTitles = new Set([
+    "Иллюзия обмана — трилогия",
+    "Терминатор — дилогия",
+    "Тёмный рыцарь — трилогия Кристофера Нолана",
+    "Человек-паук — трилогия Сэма Рэйми",
+    "Приключения Петрова и Васечкина / Каникулы Петрова и Васечкина",
+    "Фильмы о Джеймсе Бонде (2006–2021)",
+    "Достать ножи — трилогия",
+    "Шерлок Холмс — дилогия",
+    "Крёстный отец — трилогия",
+    "Гарри Поттер",
+    "Властелин колец — трилогия",
+    "Хоббит — трилогия",
+    "Назад в будущее — трилогия",
+    "Приключения Паддингтона — трилогия"
+  ]);
+  const kinopoiskSearchTitles = {
+    "Фильмы о Джеймсе Бонде (2006–2021)": "Джеймс Бонд",
+    "Тёмный рыцарь — трилогия Кристофера Нолана": "Бэтмен Кристофер Нолан",
+    "Человек-паук — трилогия Сэма Рэйми": "Человек-паук Сэма Рэйми"
+  };
   entries.forEach(entry => {
     const title = entry.querySelector("h2")?.textContent.trim() || "";
+    const ratingSearchTitle = title.replace(/\s*[—–-]\s*(?:трилогия|дилогия)(?:\s+.*)?$/i, "").trim();
     const description = entry.querySelector("p")?.textContent || "";
     const tags = genresFor(title);
     const year = yearByTitle[title] || "";
@@ -909,13 +894,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const badge = document.createElement("div");
       badge.className = "ratings-badge";
       badge.setAttribute("aria-label", "Рейтинги фильма");
+      const kinopoiskSearchTitle = kinopoiskSearchTitles[title] || ratingSearchTitle;
       const kp = document.createElement("a");
-      kp.href = `https://www.kinopoisk.ru/index.php?kp_query=${encodeURIComponent(title)}`;
+      kp.href = franchiseTitles.has(title)
+        ? `https://www.kinopoisk.ru/index.php?kp_query=${encodeURIComponent(kinopoiskSearchTitle)}`
+        : rating.kpId
+          ? `https://www.kinopoisk.ru/film/${rating.kpId}/`
+          : `https://www.kinopoisk.ru/index.php?kp_query=${encodeURIComponent(ratingSearchTitle)}`;
       kp.target = "_blank"; kp.rel = "noopener noreferrer";
       kp.className = "rating-kp";
       kp.innerHTML = `<span>КП <b class="rating-value">${rating.kp}</b></span>`;
       const imdb = document.createElement("a");
-      imdb.href = `https://www.imdb.com/find/?q=${encodeURIComponent(title)}&s=tt`;
+      imdb.href = imdbListsByTitle[title] || (rating.imdbId ? `https://www.imdb.com/title/${rating.imdbId}/` : `https://www.imdb.com/find/?q=${encodeURIComponent(ratingSearchTitle)}&s=tt`);
       imdb.target = "_blank"; imdb.rel = "noopener noreferrer";
       imdb.className = "rating-imdb";
       imdb.innerHTML = `<span>IMDb <b class="rating-value">${rating.imdb}</b></span>`;
@@ -1036,7 +1026,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   window.addEventListener("scroll", updateBackToTop, { passive: true });
   updateBackToTop();
-  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));  const themeButton = document.getElementById("theme-toggle");
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  const themeButton = document.getElementById("theme-toggle");
   const savedTheme = localStorage.getItem("movie-archive-theme");
   if (savedTheme === "dark") document.body.classList.add("dark-theme");
   function updateThemeButton() {
