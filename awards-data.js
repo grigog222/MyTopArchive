@@ -16,6 +16,16 @@ window.MOVIE_AWARDS_DATA = {
     { id: "category-11", name: "Лучший злодей" }
   ],
   winners: {
-    "category-6": "Ф1"
+    "category-1": "Приключения Паддингтона — трилогия",
+    "category-2": "Начало",
+    "category-5": "Шоу Трумана",
+    "category-6": "Ф1",
+    "category-7": "Отель «Гранд Будапешт»",
+    "category-8": "Драйв",
+    "category-9": "Отступники",
+    "category-10": "Пробуждение"
+  },
+  details: {
+    "category-2": "Кристофер Нолан"
   }
 };
