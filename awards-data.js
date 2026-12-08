@@ -12,7 +12,8 @@ window.MOVIE_AWARDS_DATA = {
     { id: "category-7", name: "Лучший визуальный стиль" },
     { id: "category-8", name: "Лучший саундтрек" },
     { id: "category-9", name: "Самый неожиданный фильм" },
-    { id: "category-10", name: "Самый эмоциональный фильм" }
+    { id: "category-10", name: "Самый эмоциональный фильм" },
+    { id: "category-11", name: "Лучший злодей" }
   ],
   winners: {
     "category-6": "Ф1"
