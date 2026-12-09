@@ -204,12 +204,14 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
 /* Удобная раскладка навигации для телефонов */
 @media (max-width: 600px) {
   .nav-bar { padding: 8px 12px; }
-  .nav-inner { width: 100%; gap: 0; }
-  #movie-search { width: 100%; min-height: 46px; margin: 0; padding: 10px 13px; font-size: 16px; }
+  .nav-inner { width: 100%; flex-direction: column; align-items: stretch; gap: 10px; }
+  .nav-awards { align-self: center; }
+  #movie-search { display: block; width: 100%; max-width: none; min-height: 46px; margin: 0; padding: 10px 13px; font-size: 16px; }
   .movie-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 18px 0; }
   .movie-tools label { display: flex; flex-direction: column; align-items: stretch; gap: 4px; font-size: 13px; }
   .movie-tools select, .movie-tools button { width: 100%; min-width: 0; min-height: 48px; padding: 10px 9px; font-size: 14px; }
   .movie-tools button { line-height: 1.2; }
+  #theme-toggle { grid-column: 1 / -1; justify-self: center; width: min(100%, 280px); text-align: center; }
   .contents { padding: 13px; }
   .contents summary { min-height: 30px; display: flex; align-items: center; }
   .place-contents { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
