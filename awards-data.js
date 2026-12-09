@@ -15,7 +15,7 @@ window.MOVIE_AWARDS_DATA = {
     { id: "category-10", name: "Самый эмоциональный фильм" }
   ],
   winners: {
-    "category-1": "Приключения Паддингтона — трилогия",
+    "category-1": "Назад в будущее — трилогия",
     "category-2": "Начало",
     "category-5": "Шоу Трумана",
     "category-6": "Ф1",
