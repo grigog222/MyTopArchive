@@ -52,7 +52,8 @@
 .nav-awards{font:700 12px Arial,sans-serif;color:#555;text-decoration:none;padding:7px 11px;border-radius:6px;background:#f0f0f0;white-space:nowrap}
 .nav-awards-icon{display:none}
 .nav-awards:hover{background:#2783c5;color:#fff}
-@media(min-width:601px){.nav-awards{transform:translateX(-8px)}}
+.nav-inner{padding-left:22px}
+.header-awards-mobile{display:none}
 
 #movie-search {
     font: 14px Arial, sans-serif;
@@ -206,10 +207,12 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
 /* Удобная раскладка навигации для телефонов */
 @media (max-width: 600px) {
   .nav-bar { padding: 8px 12px; }
-  .nav-inner { width: 100%; flex-direction: column; align-items: stretch; gap: 10px; }
-  .nav-awards { align-self: flex-start; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
-  .nav-awards-text { display: none; }
-  .nav-awards-icon { display: block; font-size: 20px; line-height: 1; }
+  .site-header { padding: 14px 14px; }
+  .header-brand-row { display:flex; justify-content:center; align-items:center; gap:10px; }
+  .header .brand { white-space:nowrap; font-size:11px; }
+  .header-awards-mobile { display:grid; flex:0 0 40px; place-items:center; width:40px; height:40px; border:1px solid #ddd; border-radius:8px; background:#f0f0f0; color:#555; font:20px/1 Arial,sans-serif; text-decoration:none; }
+  .nav-bar .nav-awards { display:none; }
+  .nav-inner { width: 100%; padding-left:0; flex-direction: column; align-items: stretch; gap: 0; }
   #movie-search { display: block; width: 100%; max-width: none; min-height: 46px; margin: 0; padding: 10px 13px; font-size: 16px; }
   .movie-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 18px 0; }
   .movie-tools label { display: flex; flex-direction: column; align-items: stretch; gap: 4px; font-size: 13px; }
@@ -230,7 +233,7 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
 </style>
 </head>
 <body>
-<header><div class="brand">Личный архив публикаций</div></header>
+<header class="site-header"><div class="header-brand-row"><div class="brand">Личный архив публикаций</div><a class="header-awards-mobile" href="awards.html" aria-label="Кинопремия" title="Кинопремия">🏆</a></div></header>
 <nav class="nav-bar">
     <div class="nav-inner">
         <a class="nav-awards" href="awards.html" aria-label="Кинопремия" title="Кинопремия"><span class="nav-awards-text">🏆 Кинопремия</span><span class="nav-awards-icon" aria-hidden="true">🏆</span></a>
