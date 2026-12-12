@@ -8,11 +8,11 @@
 </style>
 </head>
 <body>
-<nav class="top"><div class="topinner"><a href="index.html">← MyTopArchive</a><a href="index.html">Мой рейтинг фильмов</a></div></nav>
+<nav class="top"><div class="topinner"><a href="index.html">← MyTopArchive</a></div></nav>
 <main class="wrap">
 <header class="hero"><div><h1><span>MY MOVIE AWARDS</span>Моя<br>кинопремия</h1></div><div class="trophy" aria-label="Золотая статуэтка"><svg viewBox="0 0 120 160" fill="none" aria-hidden="true"><path d="M38 20h44v25c0 24-10 39-22 39S38 69 38 45V20Z" fill="url(#g)" stroke="#F0D992" stroke-width="2"/><path d="M39 31H19v12c0 19 10 28 25 28M81 31h20v12c0 19-10 28-25 28M60 84v28m-19 0h38v9H41zm-7 9h52v12H34z" stroke="#D6B65D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 8v25m-8-8 8-9 8 9" stroke="#F0D992" stroke-width="2"/><defs><linearGradient id="g" x1="38" y1="20" x2="82" y2="84" gradientUnits="userSpaceOnUse"><stop stop-color="#F5DE9C"/><stop offset=".45" stop-color="#C49A43"/><stop offset="1" stop-color="#765421"/></linearGradient></defs></svg></div></header>
-<div class="bar"><span id="movie-count">Загружаю список фильмов…</span></div>
-<section><div class="kicker">Решение владельца</div><h2 class="section-title">Главные номинации</h2><p class="section-note">Опубликованный список лауреатов.</p><div class="awards" id="awards"></div></section>
+
+<section><h2 class="section-title">Главные номинации</h2><p class="section-note">Опубликованный список лауреатов.</p><div class="awards" id="awards"></div></section>
 <section id="hall-section" hidden><div class="kicker" style="margin-top:48px">Золотые имена</div><h2 class="section-title">Зал славы</h2><p class="section-note">Фильмы, отмеченные хотя бы одной наградой.</p><div class="hall" id="hall"></div></section>
 <footer class="footnote">Лауреатов выбирает владелец MyTopArchive. Посетители видят опубликованный результат; изменить его можно вместе с обновлением сайта.</footer>
 </main>
@@ -42,8 +42,8 @@ try{
  const response=await fetch('index.html'); if(!response.ok)throw Error('Не удалось загрузить рейтинг');
  const doc=new DOMParser().parseFromString(await response.text(),'text/html');const entries=[...doc.querySelectorAll('article.entry')];
  movies=entries.map((el,index)=>{const title=el.querySelector('h2')?.textContent.trim();const image=el.querySelector('img.poster');const year=el.querySelector('.movie-facts span')?.textContent.match(/Год:\s*(\d{4})/)?.[1]||el.querySelector('.movie-facts span')?.textContent.match(/Франшиза:\s*(\d{4})/)?.[1]||'';const rank=entries.length-index;return{title,anchor:'place-'+rank,poster:image?.getAttribute('src')||'',year,rank}}).filter(m=>m.title&&m.poster);
- byId('movie-count').textContent=movies.length+' фильмов в рейтинге · опубликованный выбор владельца';render();
-}catch{byId('movie-count').textContent='Не удалось загрузить рейтинг. Откройте страницу через GitHub Pages.'}
+ render();
+}catch{render()}
 })();
 </script>
 </body>
