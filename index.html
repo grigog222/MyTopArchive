@@ -977,8 +977,20 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
     ]);
     let franchises = 0;
     let domestic = 0;
+    const ratingTotals = { kp: 0, imdb: 0 };
+    const ratingCounts = { kp: 0, imdb: 0 };
     entries.forEach(entry => {
       const title = entry.querySelector("h2")?.textContent || "";
+      const rating = ratingsByTitle[title.trim()];
+      if (rating) {
+        ["kp", "imdb"].forEach(source => {
+          const values = String(rating[source] || "").split("/").map(value => Number(value.trim())).filter(Number.isFinite);
+          if (values.length) {
+            ratingTotals[source] += values.reduce((sum, value) => sum + value, 0) / values.length;
+            ratingCounts[source]++;
+          }
+        });
+      }
       const year = entry.dataset.year || "";
       const firstYear = parseInt(year, 10);
       if (Number.isFinite(firstYear)) {
@@ -992,7 +1004,10 @@ body.dark-theme { background:#17191d; color:#e8e8e8; }
     const topDecade = [...decadeCounts].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], "ru"))[0];
     const topGenres = [...genreCounts].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], "ru")).slice(0,3);
     const maxGenre = topGenres[0]?.[1] || 1;
-    statsPanel.innerHTML = `<div class="stats-grid"><div class="stat-card"><strong>${entries.length}</strong>Позиций в топе</div><div class="stat-card"><strong>${topDecade ? `${topDecade[0]} · ${topDecade[1]}` : "Нет данных"}</strong>Самое популярное десятилетие</div><div class="stat-card"><strong>${franchises}</strong>Трилогий и франшиз</div><div class="stat-card"><strong>${domestic}</strong>Отечественных фильмов</div></div><div class="stat-card" style="margin-top:12px"><strong>Топ-3 жанра</strong><div class="stats-genres">${topGenres.map(([name,count]) => `<div class="stats-genre"><span>${name}</span><span class="stats-bar"><i style="width:${Math.round(count/maxGenre*100)}%"></i></span><b>${count}</b></div>`).join("")}</div></div>`;
+    const averageRating = source => ratingCounts[source]
+      ? (ratingTotals[source] / ratingCounts[source]).toFixed(2)
+      : "Нет данных";
+    statsPanel.innerHTML = `<div class="stats-grid"><div class="stat-card"><strong>${entries.length}</strong>Позиций в топе</div><div class="stat-card"><strong>${topDecade ? `${topDecade[0]} · ${topDecade[1]}` : "Нет данных"}</strong>Самое популярное десятилетие</div><div class="stat-card"><strong>${averageRating("kp")}</strong>Средняя оценка фильмов (Кинопоиск)</div><div class="stat-card"><strong>${averageRating("imdb")}</strong>Средняя оценка фильмов (IMDb)</div><div class="stat-card"><strong>${franchises}</strong>Трилогий и франшиз</div><div class="stat-card"><strong>${domestic}</strong>Отечественных фильмов</div></div><div class="stat-card" style="margin-top:12px"><strong>Топ-3 жанра</strong><div class="stats-genres">${topGenres.map(([name,count]) => `<div class="stats-genre"><span>${name}</span><span class="stats-bar"><i style="width:${Math.round(count/maxGenre*100)}%"></i></span><b>${count}</b></div>`).join("")}</div></div>`;
   }
   renderStats();
   statsToggle.addEventListener("click", () => {
